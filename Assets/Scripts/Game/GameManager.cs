@@ -74,6 +74,7 @@ namespace ChickenOmelette.Core
             GameEvents.LivesChanged += OnLivesChanged;
             GameEvents.PowerLevelChanged += OnPowerLevelChanged;
             GameEvents.MissileCountChanged += OnMissileCountChanged;
+            GameEvents.FoodProgressChanged += OnFoodProgressChanged;
             GameEvents.LevelCompleted += OnLevelCompleted;
             GameEvents.PlayerDied += OnPlayerDied;
         }
@@ -84,6 +85,7 @@ namespace ChickenOmelette.Core
             GameEvents.LivesChanged -= OnLivesChanged;
             GameEvents.PowerLevelChanged -= OnPowerLevelChanged;
             GameEvents.MissileCountChanged -= OnMissileCountChanged;
+            GameEvents.FoodProgressChanged -= OnFoodProgressChanged;
             GameEvents.LevelCompleted -= OnLevelCompleted;
             GameEvents.PlayerDied -= OnPlayerDied;
         }
@@ -174,6 +176,11 @@ namespace ChickenOmelette.Core
         private void OnMissileCountChanged(int count)
         {
             live.missiles = count;
+        }
+
+        private void OnFoodProgressChanged(int current, int capacity)
+        {
+            live.foodProgress = current;
         }
 
         private void OnLevelCompleted(int levelNumber)

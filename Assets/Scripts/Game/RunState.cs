@@ -11,7 +11,7 @@ namespace ChickenOmelette.Core
         public int lives;
         public int powerLevel = 1;
         public int missiles;
-
+        public int foodProgress;
         public RunState Clone()
         {
             return (RunState)MemberwiseClone();

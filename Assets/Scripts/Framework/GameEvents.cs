@@ -28,6 +28,10 @@ namespace ChickenOmelette.Core
         public static event Action<int, int> BossHealthChanged;     // current, max
         public static event Action BossDefeated;
         public static event Action GameWon;                         // the last boss of the last level is dead
+
+        // Food
+        public static event Action<int> FoodCollected;              // food units from one pickup
+        public static event Action<int, int> FoodProgressChanged;   // current, capacity
         public static void RaiseLivesChanged(int current, int max) => LivesChanged?.Invoke(current, max);
         public static void RaisePlayerDamaged() => PlayerDamaged?.Invoke();
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
@@ -48,6 +52,9 @@ namespace ChickenOmelette.Core
         public static void RaiseBossDefeated() => BossDefeated?.Invoke();
         public static void RaiseGameWon() => GameWon?.Invoke();
 
+        public static void RaiseFoodCollected(int units) => FoodCollected?.Invoke(units);
+        public static void RaiseFoodProgressChanged(int current, int capacity) => FoodProgressChanged?.Invoke(current, capacity);
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ClearAll()
         {
@@ -67,6 +74,8 @@ namespace ChickenOmelette.Core
             BossHealthChanged = null;
             BossDefeated = null;
             GameWon = null;
+            FoodCollected = null;
+            FoodProgressChanged = null;
         }
     }
 }

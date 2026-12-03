@@ -173,3 +173,4 @@ MonoBehaviour:
   fallSpeed: 3
   bottomMargin: 1
   points: 100
+  foodValue: 2

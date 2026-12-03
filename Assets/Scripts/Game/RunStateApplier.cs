@@ -41,6 +41,11 @@ namespace ChickenOmelette.Core
             {
                 launcher.SetCount(state.missiles);
             }
+
+            if (player.TryGetComponent(out FoodMeter food))
+            {
+                food.SetProgress(state.foodProgress);
+            }
         }
     }
 }

@@ -7,6 +7,8 @@ namespace ChickenOmelette.Core
     {
         [SerializeField] private SuperMissile missilePrefab;
         [SerializeField, Min(0)] private int startMissiles = 2;
+        [Tooltip("The most missiles the player can hold at once.")]
+        [SerializeField, Min(1)] private int maxMissiles = 5;
         [Tooltip("Fraction of a boss's maximum health removed by one blast.")]
         [SerializeField, Range(0.15f, 0.20f)] private float bossDamageFraction = 0.18f;
         [SerializeField, Min(0f)] private float cooldownSeconds = 0.5f;
@@ -16,6 +18,7 @@ namespace ChickenOmelette.Core
         private float nextLaunchTime;
 
         public int Count { get; private set; }
+        public int MaxMissiles => maxMissiles;
 
         private void Awake()
         {
@@ -46,7 +49,7 @@ namespace ChickenOmelette.Core
 
         public void SetCount(int count)
         {
-            Count = Mathf.Max(0, count);
+            Count = Mathf.Clamp(count, 0, maxMissiles);
             GameEvents.RaiseMissileCountChanged(Count);
         }
 

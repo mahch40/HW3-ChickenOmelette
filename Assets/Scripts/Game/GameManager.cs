@@ -75,6 +75,8 @@ namespace ChickenOmelette.Core
             GameEvents.PowerLevelChanged += OnPowerLevelChanged;
             GameEvents.MissileCountChanged += OnMissileCountChanged;
             GameEvents.FoodProgressChanged += OnFoodProgressChanged;
+            GameEvents.RoundStarted += OnRoundStarted;
+            GameEvents.RoundCompleted += OnRoundCompleted;
             GameEvents.LevelCompleted += OnLevelCompleted;
             GameEvents.PlayerDied += OnPlayerDied;
         }
@@ -86,6 +88,8 @@ namespace ChickenOmelette.Core
             GameEvents.PowerLevelChanged -= OnPowerLevelChanged;
             GameEvents.MissileCountChanged -= OnMissileCountChanged;
             GameEvents.FoodProgressChanged -= OnFoodProgressChanged;
+            GameEvents.RoundStarted -= OnRoundStarted;
+            GameEvents.RoundCompleted -= OnRoundCompleted;
             GameEvents.LevelCompleted -= OnLevelCompleted;
             GameEvents.PlayerDied -= OnPlayerDied;
         }
@@ -183,9 +187,35 @@ namespace ChickenOmelette.Core
             live.foodProgress = current;
         }
 
+        private void OnRoundStarted(int levelNumber, int roundNumber)
+        {
+            AutoSave(levelNumber, roundNumber);
+        }
+
+        private void OnRoundCompleted(int levelNumber, int roundNumber)
+        {
+            if (currentLevel != null && roundNumber < currentLevel.RoundCount)
+            {
+                AutoSave(levelNumber, roundNumber + 1);
+            }
+        }
+
+        private void AutoSave(int levelIndex, int roundIndex)
+        {
+            if (SaveSystem.Save(SaveData.Create(live, levelIndex, roundIndex)))
+            {
+                Debug.Log($"Auto-saved: level {levelIndex}, round {roundIndex}, score {live.score}");
+            }
+        }
+
         private void OnLevelCompleted(int levelNumber)
         {
             Snapshot();
+
+            if (currentLevel != null && !currentLevel.IsLastLevel)
+            {
+                AutoSave(currentLevel.NextLevel.LevelNumber, 1);
+            }
 
             if (!flowBusy)
             {

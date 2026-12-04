@@ -22,13 +22,15 @@ namespace ChickenOmelette.Core
         private bool transitioning;
         private bool flowBusy;
         private int pendingStartRound = 1;
+        private RunState levelStart = new RunState();
+        private int maxLives = 3;
         public GameConfigSO Config => config;
         public LevelDataSO CurrentLevel => currentLevel;
         public RunState Live => live;
         public RunState Checkpoint => checkpoint;
 
         private float LevelEndDelay => config != null ? config.LevelEndDelay : 3.5f;
-        private float GameOverDelay => config != null ? config.GameOverDelay : 2.5f;
+        public float GameOverDelay => config != null ? config.GameOverDelay : 2.5f;
         private float FadeSeconds => config != null ? config.FadeSeconds : 0.4f;
         private string MainMenuScene => config != null ? config.MainMenuScene : "MainMenu";
 
@@ -100,6 +102,7 @@ namespace ChickenOmelette.Core
             checkpoint = new RunState();
             pendingStartRound = 1;
             currentLevel = config != null ? config.FirstLevel : null;
+            levelStart = new RunState();
         }
 
         public void StartGame()
@@ -141,6 +144,7 @@ namespace ChickenOmelette.Core
 
             live = data.ToRunState();
             checkpoint = data.ToRunState();
+            levelStart = data.LevelStartToRunState();
             currentLevel = level;
             pendingStartRound = data.roundIndex;
 
@@ -192,6 +196,7 @@ namespace ChickenOmelette.Core
 
             currentLevel = level;
             checkpoint = new RunState();
+            levelStart = new RunState();
         }
 
         public bool AdvanceToNextLevel()
@@ -219,6 +224,7 @@ namespace ChickenOmelette.Core
         private void OnLivesChanged(int current, int max)
         {
             live.lives = current;
+            maxLives = max;
         }
 
         private void OnPowerLevelChanged(int level)
@@ -238,6 +244,12 @@ namespace ChickenOmelette.Core
 
         private void OnRoundStarted(int levelNumber, int roundNumber)
         {
+            if (roundNumber == 1)
+            {
+                levelStart = live.Clone();
+                levelStart.hasCarry = true;
+            }
+
             AutoSave(levelNumber, roundNumber);
         }
 
@@ -251,7 +263,10 @@ namespace ChickenOmelette.Core
 
         private void AutoSave(int levelIndex, int roundIndex)
         {
-            if (SaveSystem.Save(SaveData.Create(live, levelIndex, roundIndex)))
+            SaveData data = SaveData.Create(live, levelIndex, roundIndex);
+            data.SetLevelStart(levelStart);
+
+            if (SaveSystem.Save(data))
             {
                 Debug.Log($"Auto-saved: level {levelIndex}, round {roundIndex}, score {live.score}");
             }
@@ -260,6 +275,7 @@ namespace ChickenOmelette.Core
         private void OnLevelCompleted(int levelNumber)
         {
             Snapshot();
+            levelStart = checkpoint.Clone();
 
             if (currentLevel != null && !currentLevel.IsLastLevel)
             {
@@ -276,8 +292,52 @@ namespace ChickenOmelette.Core
         {
             if (!flowBusy)
             {
-                StartCoroutine(GameOverRoutine());
+                WriteRetrySave();
             }
+        }
+
+        private void WriteRetrySave()
+        {
+            if (currentLevel == null)
+            {
+                return;
+            }
+
+            SaveData data;
+            if (levelStart.hasCarry)
+            {
+                RunState start = levelStart.Clone();
+                start.lives = maxLives;
+                data = SaveData.Create(start, currentLevel.LevelNumber, 1);
+            }
+            else
+            {
+                data = new SaveData { levelIndex = currentLevel.LevelNumber, roundIndex = 1, lives = maxLives };
+            }
+
+            data.SetLevelStart(levelStart);
+
+            if (SaveSystem.Save(data))
+            {
+                Debug.Log($"Game over: save rewritten to level {data.levelIndex}, round 1 with {maxLives} lives");
+            }
+        }
+
+        public void RetryLevel()
+        {
+            if (transitioning || currentLevel == null)
+            {
+                return;
+            }
+
+            RunState start = levelStart.hasCarry ? levelStart.Clone() : new RunState();
+            start.lives = maxLives;
+
+            live = start.Clone();
+            checkpoint = start.Clone();
+            pendingStartRound = 1;
+
+            LoadScene(currentLevel.SceneName);
         }
 
         private IEnumerator LevelEndRoutine()
@@ -295,15 +355,6 @@ namespace ChickenOmelette.Core
                 Debug.Log("Game won! Returning to the main menu until the victory screen exists (task 42).");
                 LoadMainMenu();
             }
-        }
-
-        private IEnumerator GameOverRoutine()
-        {
-            flowBusy = true;
-            yield return new WaitForSeconds(GameOverDelay);
-
-            Debug.Log("Game over. Returning to the main menu.");
-            LoadMainMenu();
         }
 
         private IEnumerator TransitionRoutine(string sceneName)

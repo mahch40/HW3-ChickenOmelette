@@ -16,6 +16,12 @@ namespace ChickenOmelette.Core
         public int powerLevel = 1;
         public int foodProgress;
 
+        public bool hasLevelStart;
+        public int startScore;
+        public int startMissiles;
+        public int startPower = 1;
+        public int startFood;
+
         public bool IsValid => version == CurrentVersion && levelIndex >= 1 && roundIndex >= 1;
 
         public static SaveData Create(RunState run, int levelIndex, int roundIndex)
@@ -45,6 +51,38 @@ namespace ChickenOmelette.Core
             };
         }
 
+        public void SetLevelStart(RunState start)
+        {
+            hasLevelStart = start != null && start.hasCarry;
+            if (!hasLevelStart)
+            {
+                return;
+            }
+
+            startScore = start.score;
+            startMissiles = start.missiles;
+            startPower = start.powerLevel;
+            startFood = start.foodProgress;
+        }
+
+        public RunState LevelStartToRunState()
+        {
+            if (!hasLevelStart)
+            {
+                return ToRunState();
+            }
+
+            return new RunState
+            {
+                hasCarry = true,
+                score = startScore,
+                lives = lives,
+                missiles = startMissiles,
+                powerLevel = startPower,
+                foodProgress = startFood
+            };
+        }
+
         public void Sanitize()
         {
             score = Math.Max(0, score);
@@ -52,6 +90,10 @@ namespace ChickenOmelette.Core
             missiles = Math.Max(0, missiles);
             powerLevel = Math.Max(1, powerLevel);
             foodProgress = Math.Max(0, foodProgress);
+            startScore = Math.Max(0, startScore);
+            startMissiles = Math.Max(0, startMissiles);
+            startPower = Math.Max(1, startPower);
+            startFood = Math.Max(0, startFood);
         }
     }
 }

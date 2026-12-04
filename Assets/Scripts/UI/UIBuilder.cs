@@ -71,5 +71,23 @@ namespace ChickenOmelette.Core
             CreateText(rect, label, 30f, TextAlignmentOptions.Center);
             return button;
         }
+
+        public static GameObject CreateOverlayCanvas(Transform parent, string canvasName, int sortingOrder)
+        {
+            GameObject root = new GameObject(canvasName);
+            root.transform.SetParent(parent, false);
+
+            Canvas canvas = root.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = sortingOrder;
+
+            CanvasScaler scaler = root.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            root.AddComponent<GraphicRaycaster>();
+            return root;
+        }
     }
 }

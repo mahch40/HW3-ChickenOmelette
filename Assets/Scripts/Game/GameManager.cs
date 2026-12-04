@@ -21,7 +21,7 @@ namespace ChickenOmelette.Core
         private ScreenFader fader;
         private bool transitioning;
         private bool flowBusy;
-
+        private int pendingStartRound = 1;
         public GameConfigSO Config => config;
         public LevelDataSO CurrentLevel => currentLevel;
         public RunState Live => live;
@@ -98,6 +98,7 @@ namespace ChickenOmelette.Core
         {
             live = new RunState();
             checkpoint = new RunState();
+            pendingStartRound = 1;
             currentLevel = config != null ? config.FirstLevel : null;
         }
 
@@ -122,6 +123,54 @@ namespace ChickenOmelette.Core
         public void LoadMainMenu()
         {
             LoadScene(MainMenuScene);
+        }
+
+        public bool HasContinue => SaveSystem.TryLoad(out SaveData data) && TryResolveSave(data, out _);
+
+        public bool ContinueGame()
+        {
+            if (transitioning)
+            {
+                return false;
+            }
+
+            if (!SaveSystem.TryLoad(out SaveData data) || !TryResolveSave(data, out LevelDataSO level))
+            {
+                return false;
+            }
+
+            live = data.ToRunState();
+            checkpoint = data.ToRunState();
+            currentLevel = level;
+            pendingStartRound = data.roundIndex;
+
+            LoadScene(level.SceneName);
+            return true;
+        }
+
+        public int ConsumeStartRound()
+        {
+            int round = pendingStartRound;
+            pendingStartRound = 1;
+            return round;
+        }
+
+        private bool TryResolveSave(SaveData data, out LevelDataSO level)
+        {
+            level = config != null ? config.FirstLevel : null;
+            while (level != null && level.LevelNumber != data.levelIndex)
+            {
+                level = level.NextLevel;
+            }
+
+            if (level == null || data.roundIndex > level.RoundCount)
+            {
+                level = null;
+                Debug.LogWarning("GameManager: the save does not match any level or round.");
+                return false;
+            }
+
+            return true;
         }
 
         public void LoadScene(string sceneName)

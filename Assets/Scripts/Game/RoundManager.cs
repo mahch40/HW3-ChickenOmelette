@@ -26,6 +26,7 @@ namespace ChickenOmelette.Core
         [SerializeField] private bool logProgress = true;
 
         private Coroutine levelRoutine;
+        private int firstRound = 1;
 
         public LevelDataSO Level => level;
         public int CurrentRound { get; private set; }
@@ -46,6 +47,12 @@ namespace ChickenOmelette.Core
             if (level != null && GameManager.Instance != null)
             {
                 GameManager.Instance.RegisterLevel(level);
+            }
+
+            if (GameManager.Instance != null)
+            {
+                int lastRound = level != null ? Mathf.Max(1, level.RoundCount) : 1;
+                firstRound = Mathf.Clamp(GameManager.Instance.ConsumeStartRound(), 1, lastRound);
             }
 
             if (autoStart && level != null)
@@ -92,7 +99,10 @@ namespace ChickenOmelette.Core
 
             yield return new WaitForSeconds(0.5f);
 
-            for (int roundNumber = 1; roundNumber <= level.RoundCount; roundNumber++)
+            int startAt = firstRound;
+            firstRound = 1;
+
+            for (int roundNumber = startAt; roundNumber <= level.RoundCount; roundNumber++)
             {
                 RoundConfig round = level.GetRound(roundNumber);
                 if (round == null || round.wave == null)

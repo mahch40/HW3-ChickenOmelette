@@ -767,6 +767,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenOmelette.Core.Hud
   fontSize: 40
   margin: {x: 40, y: 30}
+  lifeIcon: {fileID: -4360530552843628718, guid: e23aa995e635d4aaaa93bcee64b554d6, type: 3}
+  missileIcon: {fileID: -8226686751462109554, guid: 3160a41e77fec512f948de69f626531d, type: 3}
+  iconSize: 56
+  iconGap: 8
+  missileSlots: 5
+  missileRowY: 78
 --- !u!1 &1152788196
 GameObject:
   m_ObjectHideFlags: 0
@@ -1389,7 +1395,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5318805515366541996, guid: 4fee73ff0f8d9acc0b7c866664c1ce9d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 525
       objectReference: {fileID: 0}
     - target: {fileID: 5318805515366541996, guid: 4fee73ff0f8d9acc0b7c866664c1ce9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

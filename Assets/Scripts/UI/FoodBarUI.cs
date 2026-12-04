@@ -9,6 +9,8 @@ namespace ChickenOmelette.Core
         [SerializeField] private Vector2 size = new Vector2(420f, 28f);
         [Tooltip("Distance from the bottom of the screen (reference pixels).")]
         [SerializeField] private float bottomOffset = 30f;
+        [Tooltip("Distance from the left edge of the screen (reference pixels).")]
+        [SerializeField] private float leftOffset = 40f;
         [SerializeField, Min(0.1f)] private float smoothing = 10f;
 
         private RectTransform fill;
@@ -28,9 +30,9 @@ namespace ChickenOmelette.Core
             GameObject root = new GameObject("FoodBar", typeof(RectTransform));
             root.transform.SetParent(transform, false);
             RectTransform rootRect = (RectTransform)root.transform;
-            rootRect.anchorMin = rootRect.anchorMax = new Vector2(0.5f, 0f);
-            rootRect.pivot = new Vector2(0.5f, 0f);
-            rootRect.anchoredPosition = new Vector2(0f, bottomOffset);
+            rootRect.anchorMin = rootRect.anchorMax = Vector2.zero;
+            rootRect.pivot = Vector2.zero;
+            rootRect.anchoredPosition = new Vector2(leftOffset, bottomOffset);
             rootRect.sizeDelta = size;
 
             CreateImage("Back", rootRect, "#1A1A1A", 0f);

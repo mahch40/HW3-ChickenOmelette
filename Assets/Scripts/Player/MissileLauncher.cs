@@ -55,7 +55,7 @@ namespace ChickenOmelette.Core
 
         private void TryLaunch()
         {
-            if (Count <= 0 || Time.time < nextLaunchTime)
+            if (Count <= 0 || Time.timeScale == 0f || Time.time < nextLaunchTime)
             {
                 return;
             }

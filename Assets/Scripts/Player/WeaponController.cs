@@ -44,6 +44,11 @@ namespace ChickenOmelette.Core
 
         private void Update()
         {
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             bool held = input.FireHeld;
             float interval = weapon.FireInterval;
 

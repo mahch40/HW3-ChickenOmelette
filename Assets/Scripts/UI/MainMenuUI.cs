@@ -127,6 +127,12 @@ namespace ChickenOmelette.Core
             Place(rect, new Vector2(360f, 64f), position);
 
             Image image = rect.gameObject.AddComponent<Image>();
+            if (UIBuilder.PanelSprite != null)
+            {
+                image.sprite = UIBuilder.PanelSprite;
+                image.type = Image.Type.Sliced;
+            }
+
             Button button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
 

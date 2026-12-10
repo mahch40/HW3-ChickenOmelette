@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenOmelette.Data.GameConfigSO
   firstLevel: {fileID: 11400000, guid: 41255839e0f7cef24b92f4dc6d328b9d, type: 2}
   mainMenuScene: MainMenu
+  mixer: {fileID: 24100000, guid: 465fd235657d8b514b39306eaff68392, type: 2}
+  levelEndDelay: 3.5
+  gameOverDelay: 2.5
+  fadeSeconds: 0.4

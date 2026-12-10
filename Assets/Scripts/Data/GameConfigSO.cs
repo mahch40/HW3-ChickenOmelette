@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace ChickenOmelette.Data
 {
@@ -8,6 +9,9 @@ namespace ChickenOmelette.Data
         [SerializeField] private LevelDataSO firstLevel;
         [Tooltip("Exact name of the main menu scene in Build Settings.")]
         [SerializeField] private string mainMenuScene = "MainMenu";
+        [Header("Audio")]
+        [Tooltip("GameMixer.mixer — Music and Sfx groups with exposed MusicVolume / SfxVolume.")]
+        [SerializeField] private AudioMixer mixer;
 
         [Header("Flow timing (seconds)")]
         [Tooltip("Time the level-complete banner stays before the next level loads.")]
@@ -18,6 +22,7 @@ namespace ChickenOmelette.Data
 
         public LevelDataSO FirstLevel => firstLevel;
         public string MainMenuScene => mainMenuScene;
+        public AudioMixer Mixer => mixer;
         public float LevelEndDelay => levelEndDelay;
         public float GameOverDelay => gameOverDelay;
         public float FadeSeconds => fadeSeconds;

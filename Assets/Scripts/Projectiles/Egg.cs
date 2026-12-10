@@ -55,11 +55,11 @@ namespace ChickenOmelette.Core
         {
             if (ScreenBounds.IsOutside(transform.position, offscreenMargin))
             {
-                Release();
+                Release(false);
             }
         }
 
-        private void Release()
+        private void Release(bool withEffect = true)
         {
             if (released)
             {
@@ -67,6 +67,12 @@ namespace ChickenOmelette.Core
             }
 
             released = true;
+
+            if (withEffect)
+            {
+                VfxDirector.EggBreak(transform.position);
+            }
+
             PoolManager.Despawn(gameObject);
         }
     }

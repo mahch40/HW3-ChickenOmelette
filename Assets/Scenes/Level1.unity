@@ -367,6 +367,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChickenOmelette.Core.CameraShake
   maxOffset: 0.45
+  frequency: 9
+  attackSeconds: 0.03
+  punchAmount: 0.65
+  punchSeconds: 0.12
 --- !u!4 &563980002 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4336949426510533804, guid: 9fdf25dce54d5ebef829d3fbbf55e306, type: 3}
@@ -1226,6 +1230,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2117698622
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2117698624}
+  - component: {fileID: 2117698623}
+  m_Layer: 0
+  m_Name: Vfx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2117698623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117698622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c2ba6ab295720ce8760c2e310f1431, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenOmelette.Core.VfxDirector
+  featherBurst: {fileID: 6249938569213385816, guid: 2244100cdf4cfe5578f16c194e91816e, type: 3}
+  eggBurst: {fileID: 6666807301383032523, guid: 226dcf05238fa9b96aee217b41cc8533, type: 3}
+  missileBurst: {fileID: 8322083481952116311, guid: 35a075cf5772749d7b9e6ca4246f4c53, type: 3}
+--- !u!4 &2117698624
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117698622}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4542936798133766486
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1617,3 +1668,4 @@ SceneRoots:
   - {fileID: 941883628}
   - {fileID: 573351758}
   - {fileID: 2005275531}
+  - {fileID: 2117698624}

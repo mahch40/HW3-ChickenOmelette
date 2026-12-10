@@ -90,7 +90,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.53, y: 1.425}
+  m_Size: {x: 1.6, y: 1.505}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -190,6 +190,7 @@ MonoBehaviour:
   fallbackScore: 1000
   restHeight: 0.78
   entranceSeconds: 2.5
+  deathSeconds: 1.8
   eggPrefab: {fileID: 7267691611156588212, guid: 17163e7bdf91c691098013946db21ec8, type: 3}
   minionPrefab: {fileID: 6001228005374400339, guid: c5c1d64ac7998e667b407dee7cdc954a, type: 3}
   eggSpawnOffset: {x: 0, y: -1.5}

@@ -41,6 +41,8 @@ namespace ChickenOmelette.Core
             }
 
             health -= amount;
+            HitFlash.Play(gameObject);
+
             if (health <= 0)
             {
                 Die();

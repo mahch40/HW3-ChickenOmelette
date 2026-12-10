@@ -100,6 +100,7 @@ namespace ChickenOmelette.Core
             Health = Mathf.Max(0, Health - amount);
             GameEvents.RaiseBossHealthChanged(Health, MaxHealth);
             OnDamaged(amount);
+            HitFlash.Play(gameObject);
 
             if (Health > 0)
             {
@@ -113,6 +114,7 @@ namespace ChickenOmelette.Core
                 machine.Stop();
                 GameEvents.RaiseEnemyKilled(transform.position, ScoreValue);
                 GameEvents.RaiseBossDefeated();
+                CameraShake.Play(1f, 0.8f);
                 OnDefeated();
             }
         }

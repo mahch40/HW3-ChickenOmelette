@@ -80,6 +80,7 @@ namespace ChickenOmelette.Core
             lives = Mathf.Max(0, lives - amount);
             GameEvents.RaiseLivesChanged(lives, maxLives);
             GameEvents.RaisePlayerDamaged();
+            CameraShake.Play(0.8f, 0.35f);
 
             if (lives == 0)
             {

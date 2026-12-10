@@ -11,6 +11,7 @@ namespace ChickenOmelette.Core
             {
                 power.Increase();
             }
+            SfxDirector.Play(Sfx.PickupGift);
         }
     }
 }

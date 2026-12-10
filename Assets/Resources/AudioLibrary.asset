@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1e248538d6f486a90408036a462dd03, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenOmelette.Data.AudioLibrarySO
+  shot: {fileID: 8300000, guid: e41f57886bf1773bfb305ebcec0cc59a, type: 3}
+  missileLaunch: {fileID: 8300000, guid: 70b94d9ad01e10b5ecbd5fb988b18bf8, type: 3}
+  missileBlast: {fileID: 8300000, guid: 2177255a0b04c68cef6fcf703bcd0bea, type: 3}
+  eggDrop: {fileID: 8300000, guid: f0c1f181bf5e83602be4acfc867cc0e2, type: 3}
+  chickenHit: {fileID: 8300000, guid: 77aeed53fe8d045af6bd01921f2ae9e7, type: 3}
+  chickenDeath: {fileID: 8300000, guid: 2564cbbc67715497780cdb381f170e77, type: 3}
+  asteroidBreak: {fileID: 8300000, guid: a234b9783cbd539b59965ded03c8ff3f, type: 3}
+  playerHit: {fileID: 8300000, guid: 5e60d9f5f308ecd398b53c3c266e0bb2, type: 3}
+  pickupFood: {fileID: 8300000, guid: 4bbb2f47c6dfc6bba510f70f04f38230, type: 3}
+  pickupGift: {fileID: 8300000, guid: ed84663927b3675f56c8a02b91e506ec, type: 3}
+  bossAppear: {fileID: 8300000, guid: a4a239d7419d78a5c11dc863ad258a08, type: 3}
+  roundStart: {fileID: 8300000, guid: e1435c43296e95003afe5f00a49a211a, type: 3}
+  gameOver: {fileID: 8300000, guid: f7c486553eb401edc6128cfaa09c409a, type: 3}
+  victory: {fileID: 8300000, guid: 5aece3b4d65abd5deeecb12892d77e54, type: 3}
+  uiClick: {fileID: 8300000, guid: 1a904d0b9a6619fc55cee83b224b5785, type: 3}

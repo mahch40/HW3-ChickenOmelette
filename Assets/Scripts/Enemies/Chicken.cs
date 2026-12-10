@@ -42,6 +42,7 @@ namespace ChickenOmelette.Core
 
             health -= amount;
             HitFlash.Play(gameObject);
+            SfxDirector.Play(Sfx.ChickenHit, 0.7f);
 
             if (health <= 0)
             {

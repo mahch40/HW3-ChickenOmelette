@@ -49,6 +49,7 @@ namespace ChickenOmelette.Core
         {
             CameraShake.Play(0.7f, 0.35f);
             VfxDirector.MissileBurst(transform.position);
+            SfxDirector.Play(Sfx.MissileBlast);
             if (shockwavePrefab != null)
             {
                 PoolManager.Spawn(shockwavePrefab, transform.position, Quaternion.identity);

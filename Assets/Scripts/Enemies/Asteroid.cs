@@ -126,6 +126,7 @@ namespace ChickenOmelette.Core
             if (destroyed)
             {
                 GameEvents.RaisePointsAwarded(scoreValue);
+                SfxDirector.Play(Sfx.AsteroidBreak);
             }
 
             Action<Asteroid> callback = onRemoved;

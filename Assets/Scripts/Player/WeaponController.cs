@@ -94,6 +94,7 @@ namespace ChickenOmelette.Core
                 Bullet bullet = PoolManager.Spawn(bulletPrefab, origin + (Vector3)shots[i].offset, rotation);
                 bullet.Launch(weapon.BulletSpeed, weapon.Damage);
             }
+            SfxDirector.Play(Sfx.Shot);
         }
     }
 }

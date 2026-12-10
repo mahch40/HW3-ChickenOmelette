@@ -65,6 +65,7 @@ namespace ChickenOmelette.Core
 
             SuperMissile missile = PoolManager.Spawn(missilePrefab, transform.position + (Vector3)muzzleOffset, Quaternion.identity);
             missile.Launch(bossDamageFraction);
+            SfxDirector.Play(Sfx.MissileLaunch);
         }
     }
 }

@@ -138,6 +138,7 @@ namespace ChickenOmelette.Core
             colors.disabledColor = Hex("#262626");
             button.colors = colors;
             button.onClick.AddListener(onClick);
+            button.onClick.AddListener(() => SfxDirector.Play(Sfx.UiClick, 0.8f));
 
             labelText = CreateText(rect, label, 30f, TextAlignmentOptions.Center);
             return button;

@@ -102,6 +102,7 @@ namespace ChickenOmelette.Core
 
                 Vector3 position = members[i].transform.position + (Vector3)spawnOffset;
                 GameObject egg = PoolManager.Spawn(eggPrefab, position, Quaternion.identity);
+                SfxDirector.Play(Sfx.EggDrop, 0.6f);
                 if (egg.TryGetComponent(out Egg component))
                 {
                     component.Launch(fallSpeed);

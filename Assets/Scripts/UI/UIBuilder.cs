@@ -90,6 +90,7 @@ namespace ChickenOmelette.Core
             colors.disabledColor = Hex("#1C1C1C");
             button.colors = colors;
             button.onClick.AddListener(onClick);
+            button.onClick.AddListener(() => SfxDirector.Play(Sfx.UiClick, 0.8f));
 
             TextMeshProUGUI text = CreateText(rect, label, 30f, TextAlignmentOptions.Center);
             text.color = Hex("#E8F1FF");

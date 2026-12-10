@@ -178,7 +178,7 @@ namespace ChickenOmelette.Core
             Instance.musicSource.clip = null;
         }
 
-        public static void PlaySfx(AudioClip clip, float volume = 1f)
+        public static void PlaySfx(AudioClip clip, float volume = 1f, float pitch = 1f)
         {
             if (Instance == null || clip == null)
             {
@@ -192,7 +192,7 @@ namespace ChickenOmelette.Core
             source.Stop();
             source.clip = clip;
             source.volume = Mathf.Clamp01(volume);
-            source.pitch = 1f;
+            source.pitch = pitch;
             source.Play();
         }
     }

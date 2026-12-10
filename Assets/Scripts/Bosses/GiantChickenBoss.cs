@@ -108,6 +108,8 @@ namespace ChickenOmelette.Core
                 {
                     component.Launch(direction, eggSpeed);
                 }
+
+                BossPatterns.PlayEggSound();
             }
         }
 

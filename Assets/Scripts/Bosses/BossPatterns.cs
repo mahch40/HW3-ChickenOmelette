@@ -4,7 +4,19 @@ namespace ChickenOmelette.Core
 {
     public static class BossPatterns
     {
+        // A boss volley can spawn a dozen eggs in one frame; this keeps it to one cluck.
+        private const float EggSoundGap = 0.08f;
+        private const float EggSoundVolume = 0.85f;
+
         private static ShipController ship;
+        private static float lastEggSoundTime = float.NegativeInfinity;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            ship = null;
+            lastEggSoundTime = float.NegativeInfinity;
+        }
 
         public static Color Hex(string hex)
         {
@@ -28,6 +40,19 @@ namespace ChickenOmelette.Core
             {
                 component.Launch(direction, speed);
             }
+
+            PlayEggSound();
+        }
+
+        public static void PlayEggSound()
+        {
+            if (Time.time - lastEggSoundTime < EggSoundGap)
+            {
+                return;
+            }
+
+            lastEggSoundTime = Time.time;
+            SfxDirector.Play(Sfx.EggDrop, EggSoundVolume);
         }
 
         public static void FireV(GameObject eggPrefab, Vector3 tip, Vector2 direction,

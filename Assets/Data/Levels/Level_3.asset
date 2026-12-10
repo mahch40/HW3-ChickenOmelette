@@ -15,9 +15,9 @@ MonoBehaviour:
   levelNumber: 3
   sceneName: Level3
   nextLevel: {fileID: 0}
-  themeName: Chicken Mothership
+  themeName: Deep Galaxy
   backgroundColor: {r: 0.101960786, g: 0.043137256, b: 0.18039216, a: 1}
-  backgroundPrefab: {fileID: 0}
+  backgroundPrefab: {fileID: 4325121380025889291, guid: c349bc35981c037b19e4badd17bb9acc, type: 3}
   music: {fileID: 0}
   completionMessage: Level 3 complete! The chicken fleet is defeated!
   rounds:

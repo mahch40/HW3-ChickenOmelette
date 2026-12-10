@@ -55,6 +55,8 @@ namespace ChickenOmelette.Core
                 firstRound = Mathf.Clamp(GameManager.Instance.ConsumeStartRound(), 1, lastRound);
             }
 
+            SpawnBackground();
+
             if (autoStart && level != null)
             {
                 StartLevel(level);
@@ -66,6 +68,27 @@ namespace ChickenOmelette.Core
             Halt();
             level = data;
             levelRoutine = StartCoroutine(RunLevel());
+        }
+        
+        private void SpawnBackground()
+        {
+            Camera cam = Camera.main;
+
+            if (cam != null && level != null)
+            {
+                cam.backgroundColor = level.BackgroundColor;
+            }
+
+            if (level == null || level.BackgroundPrefab == null)
+            {
+                return;
+            }
+
+            Vector3 position = cam != null
+                ? new Vector3(cam.transform.position.x, cam.transform.position.y, 0f)
+                : Vector3.zero;
+
+            Instantiate(level.BackgroundPrefab, position, Quaternion.identity);
         }
 
         public void Halt()

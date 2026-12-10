@@ -12,6 +12,10 @@ namespace ChickenOmelette.Data
         [Header("Audio")]
         [Tooltip("GameMixer.mixer — Music and Sfx groups with exposed MusicVolume / SfxVolume.")]
         [SerializeField] private AudioMixer mixer;
+        [Tooltip("Loop played in the main menu.")]
+        [SerializeField] private AudioClip menuMusic;
+        [Tooltip("Loop played while a boss is alive. The level theme resumes when it dies.")]
+        [SerializeField] private AudioClip bossMusic;
 
         [Header("Flow timing (seconds)")]
         [Tooltip("Time the level-complete banner stays before the next level loads.")]
@@ -23,6 +27,8 @@ namespace ChickenOmelette.Data
         public LevelDataSO FirstLevel => firstLevel;
         public string MainMenuScene => mainMenuScene;
         public AudioMixer Mixer => mixer;
+        public AudioClip MenuMusic => menuMusic;
+        public AudioClip BossMusic => bossMusic;
         public float LevelEndDelay => levelEndDelay;
         public float GameOverDelay => gameOverDelay;
         public float FadeSeconds => fadeSeconds;

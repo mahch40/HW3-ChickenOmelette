@@ -18,7 +18,7 @@ MonoBehaviour:
   themeName: Deep Galaxy
   backgroundColor: {r: 0.101960786, g: 0.043137256, b: 0.18039216, a: 1}
   backgroundPrefab: {fileID: 4325121380025889291, guid: c349bc35981c037b19e4badd17bb9acc, type: 3}
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 4fc8c4de18e156a049aace8da5a8786a, type: 3}
   completionMessage: Level 3 complete! The chicken fleet is defeated!
   rounds:
   - wave: {fileID: 11400000, guid: e3307fd81fdfb9afa96608a06cfcef46, type: 2}

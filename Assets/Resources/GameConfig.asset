@@ -15,6 +15,8 @@ MonoBehaviour:
   firstLevel: {fileID: 11400000, guid: 41255839e0f7cef24b92f4dc6d328b9d, type: 2}
   mainMenuScene: MainMenu
   mixer: {fileID: 24100000, guid: 465fd235657d8b514b39306eaff68392, type: 2}
+  menuMusic: {fileID: 8300000, guid: 48cb15a7c7dab5e69bde75238d61b592, type: 3}
+  bossMusic: {fileID: 8300000, guid: ce2c23fb87d95ae25a7f38d47d832c9d, type: 3}
   levelEndDelay: 3.5
   gameOverDelay: 2.5
   fadeSeconds: 0.4

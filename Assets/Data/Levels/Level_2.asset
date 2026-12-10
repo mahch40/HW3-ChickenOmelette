@@ -18,7 +18,7 @@ MonoBehaviour:
   themeName: Asteroid Belt
   backgroundColor: {r: 0.050980393, g: 0.078431375, b: 0.14117648, a: 1}
   backgroundPrefab: {fileID: 811954638117787951, guid: 00f9a9791fb8e5b679552c57eb2f3c78, type: 3}
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 1a4aec0fd99a282f7b65ee0adf6c2286, type: 3}
   completionMessage: Level 2 complete! The mothership awaits...
   rounds:
   - wave: {fileID: 11400000, guid: 0f13fbd14459c2d2794279aae306deed, type: 2}

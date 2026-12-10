@@ -81,6 +81,9 @@ namespace ChickenOmelette.Core
             GameEvents.RoundCompleted += OnRoundCompleted;
             GameEvents.LevelCompleted += OnLevelCompleted;
             GameEvents.PlayerDied += OnPlayerDied;
+            GameEvents.BossAppeared += OnBossAppeared;
+            GameEvents.BossDefeated += OnBossDefeated;
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         private void OnDisable()
@@ -94,6 +97,9 @@ namespace ChickenOmelette.Core
             GameEvents.RoundCompleted -= OnRoundCompleted;
             GameEvents.LevelCompleted -= OnLevelCompleted;
             GameEvents.PlayerDied -= OnPlayerDied;
+            GameEvents.BossAppeared -= OnBossAppeared;
+            GameEvents.BossDefeated -= OnBossDefeated;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
         public void StartNewGame()
@@ -189,14 +195,19 @@ namespace ChickenOmelette.Core
 
         public void RegisterLevel(LevelDataSO level)
         {
-            if (level == null || level == currentLevel)
+            if (level == null)
             {
                 return;
             }
 
-            currentLevel = level;
-            checkpoint = new RunState();
-            levelStart = new RunState();
+            if (level != currentLevel)
+            {
+                currentLevel = level;
+                checkpoint = new RunState();
+                levelStart = new RunState();
+            }
+
+            AudioManager.PlayMusic(level.Music);
         }
 
         public bool AdvanceToNextLevel()
@@ -293,6 +304,40 @@ namespace ChickenOmelette.Core
             if (!flowBusy)
             {
                 WriteRetrySave();
+            }
+        }
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (config == null)
+            {
+                return;
+            }
+
+            if (scene.name == MainMenuScene)
+            {
+                AudioManager.PlayMusic(config.MenuMusic);
+                return;
+            }
+
+            if (currentLevel != null && scene.name == currentLevel.SceneName)
+            {
+                AudioManager.PlayMusic(currentLevel.Music);
+            }
+        }
+
+        private void OnBossAppeared(string bossName, int maxHealth)
+        {
+            if (config != null)
+            {
+                AudioManager.PlayMusic(config.BossMusic);
+            }
+        }
+
+        private void OnBossDefeated()
+        {
+            if (currentLevel != null)
+            {
+                AudioManager.PlayMusic(currentLevel.Music);
             }
         }
 

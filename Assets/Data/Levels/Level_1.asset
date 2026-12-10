@@ -18,7 +18,7 @@ MonoBehaviour:
   themeName: Planet Orbit
   backgroundColor: {r: 0.02745098, g: 0.078431375, b: 0.15686275, a: 1}
   backgroundPrefab: {fileID: 1995966790622067730, guid: 71f49fd58102dd39bada7f4fb5e285c8, type: 3}
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 7aa5be432b09b98c395887891c2e1041, type: 3}
   completionMessage: Level 1 complete! On to the asteroid belt
   rounds:
   - wave: {fileID: 11400000, guid: 2ead70c7a876617cea6ecb2e9d1c9e2b, type: 2}

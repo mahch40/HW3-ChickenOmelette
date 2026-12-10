@@ -49,15 +49,14 @@ namespace ChickenOmelette.Core
 
         private void Toggle()
         {
+            if (Time.timeScale <= 0f && !paused) return;
+
             if (paused)
-            {
                 Resume();
-            }
             else
-            {
                 Pause();
-            }
         }
+
 
         private void Pause()
         {

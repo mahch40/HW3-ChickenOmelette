@@ -351,9 +351,8 @@ namespace ChickenOmelette.Core
             }
             else
             {
+                SaveSystem.Delete();
                 GameEvents.RaiseGameWon();
-                Debug.Log("Game won! Returning to the main menu until the victory screen exists (task 42).");
-                LoadMainMenu();
             }
         }
 

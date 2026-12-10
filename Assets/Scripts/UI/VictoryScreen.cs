@@ -76,8 +76,8 @@ namespace ChickenOmelette.Core
             UIBuilder.Stretch(dim, Vector2.zero, Vector2.zero);
             dim.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.8f);
 
-            RectTransform panel = UIBuilder.NewRect("Panel", canvasRect);
-            UIBuilder.Place(panel, new Vector2(800f, 520f), Vector2.zero);
+            RectTransform panel = UIBuilder.CreatePanel(canvasRect, "Panel",
+                new Vector2(800f, 520f), Vector2.zero, UIBuilder.Hex("#101826F0"));
 
             RectTransform title = UIBuilder.NewRect("Title", panel);
             UIBuilder.Place(title, new Vector2(800f, 120f), new Vector2(0f, 160f));

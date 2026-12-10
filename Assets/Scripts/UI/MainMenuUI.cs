@@ -17,8 +17,8 @@ namespace ChickenOmelette.Core
 
         private void Awake()
         {
-            RectTransform panel = NewRect("Panel", transform);
-            Place(panel, new Vector2(700f, 520f), new Vector2(0f, panelOffsetY));
+            RectTransform panel = UIBuilder.CreatePanel(transform, "Panel",
+                new Vector2(700f, 520f), new Vector2(0f, panelOffsetY), UIBuilder.Hex("#101826E6"));
 
             newGameButton = CreateButton(panel, "NEW GAME", new Vector2(0f, 130f), OnNewGame, out _);
             continueButton = CreateButton(panel, "CONTINUE", new Vector2(0f, 50f), OnContinue, out continueLabel);

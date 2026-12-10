@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a041daae0a618ef26b4b6e0a2a606b77
+guid: 8e16c618b605ee0afb2fe8b04433de82
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2511933305956269316
-    second: food_drumstick_0
+      213: -2346302928887187388
+    second: bullet_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 2675
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: food_drumstick_0
+      name: bullet_0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 2
-        width: 113
-        height: 115
+        x: 0
+        y: 0
+        width: 224
+        height: 1284
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 40dfef0780e2cd220800000000000000
-      internalID: 2511933305956269316
+      spriteID: 448783cdae1407fd0800000000000000
+      internalID: -2346302928887187388
       vertices: []
       indices: 
       edges: []
@@ -163,7 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      food_drumstick_0: 2511933305956269316
+      bullet_0: -2346302928887187388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

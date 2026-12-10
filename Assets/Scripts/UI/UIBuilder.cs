@@ -7,6 +7,23 @@ namespace ChickenOmelette.Core
 {
     public static class UIBuilder
     {
+        private static Sprite panelSprite;
+        private static bool panelLoaded;
+
+        public static Sprite PanelSprite
+        {
+            get
+            {
+                if (!panelLoaded)
+                {
+                    panelLoaded = true;
+                    panelSprite = Resources.Load<Sprite>("UI/ui_panel");
+                }
+
+                return panelSprite;
+            }
+        }
+
         public static Color Hex(string hex)
         {
             return ColorUtility.TryParseHtmlString(hex, out Color color) ? color : Color.white;
@@ -56,20 +73,43 @@ namespace ChickenOmelette.Core
             Place(rect, new Vector2(360f, 64f), position);
 
             Image image = rect.gameObject.AddComponent<Image>();
+            if (PanelSprite != null)
+            {
+                image.sprite = PanelSprite;
+                image.type = Image.Type.Sliced;
+            }
+
             Button button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
 
             ColorBlock colors = button.colors;
-            colors.normalColor = Hex("#2E3B4E");
-            colors.highlightedColor = Hex("#3F5573");
-            colors.selectedColor = Hex("#4F6A91");
-            colors.pressedColor = Hex("#1B2430");
-            colors.disabledColor = Hex("#262626");
+            colors.normalColor = Hex("#22324A");
+            colors.highlightedColor = Hex("#33507A");
+            colors.selectedColor = Hex("#3E6291");
+            colors.pressedColor = Hex("#16212F");
+            colors.disabledColor = Hex("#1C1C1C");
             button.colors = colors;
             button.onClick.AddListener(onClick);
 
-            CreateText(rect, label, 30f, TextAlignmentOptions.Center);
+            TextMeshProUGUI text = CreateText(rect, label, 30f, TextAlignmentOptions.Center);
+            text.color = Hex("#E8F1FF");
             return button;
+        }
+        public static RectTransform CreatePanel(Transform parent, string objectName, Vector2 size,
+                                                Vector2 position, Color color)
+        {
+            RectTransform rect = NewRect(objectName, parent);
+            Place(rect, size, position);
+
+            Image image = rect.gameObject.AddComponent<Image>();
+            if (PanelSprite != null)
+            {
+                image.sprite = PanelSprite;
+                image.type = Image.Type.Sliced;
+            }
+
+            image.color = color;
+            return rect;
         }
 
         public static GameObject CreateOverlayCanvas(Transform parent, string canvasName, int sortingOrder)

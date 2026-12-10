@@ -132,8 +132,8 @@ namespace ChickenOmelette.Core
 
             ColorBlock colors = button.colors;
             colors.normalColor = Hex("#2E3B4E");
-            colors.highlightedColor = Hex("#3F5573");
-            colors.selectedColor = Hex("#4F6A91");
+            colors.highlightedColor = Hex("#3E4A5A");
+            colors.selectedColor = Hex("#6B5320");
             colors.pressedColor = Hex("#1B2430");
             colors.disabledColor = Hex("#262626");
             button.colors = colors;

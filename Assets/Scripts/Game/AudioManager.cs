@@ -1,6 +1,7 @@
 using ChickenOmelette.Data;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 namespace ChickenOmelette.Core
 {
@@ -61,14 +62,26 @@ namespace ChickenOmelette.Core
             ApplyVolumes();
         }
 
+        private void Start()
+        {
+            ApplyVolumes();
+        }
+
         private void OnEnable()
         {
             VolumeSettings.Changed += ApplyVolumes;
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         private void OnDisable()
         {
             VolumeSettings.Changed -= ApplyVolumes;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            ApplyVolumes();
         }
 
         private void ApplyVolumes()

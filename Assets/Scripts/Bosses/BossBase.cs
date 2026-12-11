@@ -24,6 +24,7 @@ namespace ChickenOmelette.Core
         private static readonly float[] DefaultPhaseFractions = { 1f, 0.65f, 0.3f };
 
         private readonly BossStateMachine machine = new BossStateMachine();
+        private Animator animator;
         private float[] phaseFractions;
         private BossState[] phaseStates;
 
@@ -42,6 +43,8 @@ namespace ChickenOmelette.Core
 
         protected virtual void Awake()
         {
+            animator = GetComponent<Animator>();
+
             BossName = data != null ? data.BossName : fallbackName;
             MaxHealth = data != null ? data.MaxHealth : fallbackHealth;
             ScoreValue = data != null ? data.ScoreValue : fallbackScore;
@@ -52,6 +55,11 @@ namespace ChickenOmelette.Core
 
             Rect screen = ScreenBounds.Rect;
             transform.position = new Vector3(screen.center.x, screen.yMax + 3f, 0f);
+
+            if (animator != null)
+            {
+                animator.Play(0, 0, Random.value);
+            }
         }
 
         protected virtual void Start()

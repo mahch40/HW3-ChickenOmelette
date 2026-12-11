@@ -9,6 +9,7 @@ namespace ChickenOmelette.Core
         [SerializeField, Min(0)] private int scoreValue = 10;
 
         private int health;
+        private Animator animator;
 
         public int PrefabHealth => maxHealth;
         public int Health => health;
@@ -17,11 +18,18 @@ namespace ChickenOmelette.Core
         protected virtual void Awake()
         {
             health = maxHealth;
+            animator = GetComponent<Animator>();
         }
 
         public virtual void OnSpawn()
         {
             health = maxHealth;
+
+            if (animator != null)
+            {
+                animator.Play(0, 0, Random.value);
+                animator.speed = Random.Range(0.9f, 1.1f);
+            }
         }
 
         public virtual void OnDespawn()

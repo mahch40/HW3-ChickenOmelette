@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 5038789199970829675}
   - component: {fileID: 3751024807749217114}
   - component: {fileID: 4471028182736454}
+  - component: {fileID: -135026430419103807}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -293,3 +294,18 @@ MonoBehaviour:
   idlePlumeSpeed: 1.9
   speedPlumeBoost: 0.45
   speedSmoothing: 0.25
+
+--- !u!114 &-135026430419103807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2829936140728332202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c1e4b93a2d54f6e8b0a5c3d9e71f284, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenOmelette.Core.ShipRecoil
+  dipDistance: 0.08
+  returnSeconds: 0.14

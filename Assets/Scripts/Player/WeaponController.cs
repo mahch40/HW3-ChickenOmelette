@@ -15,6 +15,7 @@ namespace ChickenOmelette.Core
 
         private InputReader input;
         private PlayerPower power;
+        private ShipRecoil recoil;
         private Bullet bulletPrefab;
         private float cooldown;
         private bool wasHeld;
@@ -25,6 +26,7 @@ namespace ChickenOmelette.Core
         {
             input = GetComponent<InputReader>();
             power = GetComponent<PlayerPower>();
+            recoil = GetComponent<ShipRecoil>();
 
             if (weapon == null || weapon.BulletPrefab == null)
             {
@@ -95,6 +97,11 @@ namespace ChickenOmelette.Core
                 bullet.Launch(weapon.BulletSpeed, weapon.Damage);
             }
             SfxDirector.Play(Sfx.Shot);
+
+            if (recoil != null)
+            {
+                recoil.Kick();
+            }
         }
     }
 }
